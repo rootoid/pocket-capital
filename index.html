@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="description"
+        content="Pocket Capital - Build your business empire, trade stocks, and become a tycoon in this idle business simulator game">
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Pocket Capital - Idle Business Tycoon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="loading-logo">
+                    <span class="logo-icon">💼</span>
+                    <h1>Pocket Capital</h1>
+                </div>
+                <div class="loading-bar">
+                    <div class="loading-bar-fill"></div>
+                </div>
+                <p class="loading-text">Building your empire...</p>
+            </div>
+        </div>
+
+        <!-- Main Game Container -->
+        <div id="game-container" class="game-container hidden">
+            <!-- Header -->
+            <header class="game-header">
+                <div class="header-left">
+                    <span class="logo-mini">💼</span>
+                    <span class="game-title">Pocket Capital</span>
+                </div>
+                <div class="header-right">
+                    <div class="cash-display">
+                        <span class="cash-icon">💵</span>
+                        <span id="cash-amount" class="cash-amount">$0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Income/sec</span>
+                    <span id="income-rate" class="stat-value">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Net Worth</span>
+                    <span id="net-worth" class="stat-value">$0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Businesses</span>
+                    <span id="business-count" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <main id="main-content" class="main-content">
+                <!-- Clicker Tab -->
+                <section id="clicker-tab" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Tap to Earn</h2>
+                        <p class="section-subtitle">Tap the money bag and pop bubbles for bonus cash!</p>
+                    </div>
+                    <div class="clicker-stats">
+                        <div class="clicker-stat">
+                            <span class="clicker-stat-label">Per Tap</span>
+                            <span id="tap-value" class="clicker-stat-value">$1</span>
+                        </div>
+                        <div class="clicker-stat">
+                            <span class="clicker-stat-label">Multiplier</span>
+                            <span id="tap-multiplier" class="clicker-stat-value">x1</span>
+                        </div>
+                        <div class="clicker-stat">
+                            <span class="clicker-stat-label">Bubbles</span>
+                            <span id="bubbles-popped" class="clicker-stat-value">0</span>
+                        </div>
+                    </div>
+                    <div class="clicker-area" id="clicker-area">
+                        <div class="money-bag" id="money-bag">💰</div>
+                        <div class="bubble-container" id="bubble-container"></div>
+                    </div>
+                    <div class="multiplier-progress">
+                        <div class="multiplier-label">Next Multiplier: <span id="next-multiplier">x2</span></div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="multiplier-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="multiplier-count"><span id="bubbles-for-next">0</span> / <span
+                                id="bubbles-needed">10</span> bubbles</div>
+                    </div>
+                </section>
+
+                <!-- Businesses Tab -->
+                <section id="businesses-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Your Businesses</h2>
+                        <p class="section-subtitle">Buy and upgrade businesses to increase your income</p>
+                    </div>
+                    <div id="businesses-list" class="businesses-grid">
+                        <!-- Businesses will be dynamically inserted -->
+                    </div>
+                </section>
+
+                <!-- Real Estate Tab -->
+                <section id="realestate-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Real Estate</h2>
+                        <p class="section-subtitle">Invest in properties for passive rental income</p>
+                    </div>
+                    <div id="realestate-list" class="businesses-grid">
+                        <!-- Properties will be dynamically inserted -->
+                    </div>
+                </section>
+
+                <!-- Cars Tab -->
+                <section id="cars-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Luxury Cars</h2>
+                        <p class="section-subtitle">Collect cars and rent them out for profit</p>
+                    </div>
+                    <div id="cars-list" class="businesses-grid">
+                        <!-- Cars will be dynamically inserted -->
+                    </div>
+                </section>
+
+                <!-- Stock Market Tab -->
+                <section id="stocks-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Stock Market</h2>
+                        <p class="section-subtitle">Trade stocks to multiply your wealth</p>
+                    </div>
+                    <div id="stocks-list" class="stocks-container">
+                        <!-- Stocks will be dynamically inserted -->
+                    </div>
+                </section>
+
+                <!-- Upgrades Tab -->
+                <section id="upgrades-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Upgrades</h2>
+                        <p class="section-subtitle">Boost your empire with powerful upgrades</p>
+                    </div>
+                    <div id="upgrades-list" class="upgrades-grid">
+                        <!-- Upgrades will be dynamically inserted -->
+                    </div>
+                </section>
+
+                <!-- Achievements Tab -->
+                <section id="achievements-tab" class="tab-content">
+                    <div class="section-header">
+                        <h2>Achievements</h2>
+                        <p class="section-subtitle">Track your progress and unlock rewards</p>
+                    </div>
+                    <div id="achievements-list" class="achievements-grid">
+                        <!-- Achievements will be dynamically inserted -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-btn active" data-tab="clicker">
+                    <span class="nav-icon">👆</span>
+                    <span class="nav-label">Tap</span>
+                </button>
+                <button class="nav-btn" data-tab="businesses">
+                    <span class="nav-icon">🏢</span>
+                    <span class="nav-label">Business</span>
+                </button>
+                <button class="nav-btn" data-tab="realestate">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Property</span>
+                </button>
+                <button class="nav-btn" data-tab="cars">
+                    <span class="nav-icon">🚗</span>
+                    <span class="nav-label">Cars</span>
+                </button>
+                <button class="nav-btn" data-tab="stocks">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Stocks</span>
+                </button>
+                <button class="nav-btn" data-tab="upgrades">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Upgrades</span>
+                </button>
+                <button class="nav-btn" data-tab="achievements">
+                    <span class="nav-icon">🏆</span>
+                    <span class="nav-label">Awards</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Purchase Modal -->
+        <div id="purchase-modal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Purchase Business</h3>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                    <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Floating Cash Animation Container -->
+        <div id="floating-cash" class="floating-cash-container"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
